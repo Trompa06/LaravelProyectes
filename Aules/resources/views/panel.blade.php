@@ -137,22 +137,19 @@
             <input type="text" name="codigo" id="codigo" value="{{ old('codigo') }}">
             @error('codigo')
                 <p>{{ $message }}</p>
-            @enderror
-            <br><br>
+            @enderror<br><br>            
 
             <label for="nombre">Nombre:</label><br>
             <input type="text" name="nombre" id="nombre" value="{{ old('nombre') }}">
             @error('nombre')
                 <p>{{ $message }}</p>
-            @enderror
-            <br><br>
+            @enderror<br><br>            
 
             <label for="horas">Horas:</label><br>
             <input type="number" name="horas" id="horas" value="{{ old('horas') }}">
             @error('horas')
                 <p>{{ $message }}</p>
-            @enderror
-            <br><br>
+            @enderror<br><br>            
 
             <button type="submit">Crear asignatura</button>
         </form>
