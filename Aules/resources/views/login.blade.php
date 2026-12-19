@@ -8,25 +8,32 @@
 <body>
     <h1>Iniciar sesion en Aules</h1>
 
-    @if ($error)
-        <p class="error">{{ $error }}</p>
+    @id (session('error'))
+        <p>{{ session('error') }}</p>
     @endif
 
-    <form action="{{ route('login.store') }}" method="post">
+    <form action="{{ session('error') }}" method="post">
         @csrf
 
         <label for="email">Email:</label>
-        <input type="text" name="email" id="email"><br>
+        <input type="text" name="email" id="email" value="{{ old('email') }}">
+        @error('email')
+            <p>{{ $mensaje }}</p>
+        @enderror
+        <br><br>
 
-        <label for="password">Contraseña:</label>
+        <label for="password">Contraseña:</label><br>
         <input type="password" name="password" id="password">
+        @error('password')
+            <p>{{ $message }}</p>
+        @enderror
+        <br><br>
 
-        <button type="submit">INICIAR SESION</button>
+        <input type="checkbox" name="recordar" id="recordar">
+        <label for="recordar">Recordar sesion</label>
+        <br><br>
+
+        <button type="submit">INICIAR SESIO</button>
     </form>
-
-    <p>
-        email: m.vidal@ies.es (alumno)
-        email: b.llopis@ies.es (profe)
-    </p>
 </body>
 </html>
