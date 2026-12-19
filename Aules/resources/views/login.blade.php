@@ -18,7 +18,7 @@
         <label for="email">Email:</label>
         <input type="text" name="email" id="email" value="{{ old('email') }}">
         @error('email')
-            <p>{{ $mensaje }}</p>
+            <p>{{ $message }}</p>
         @enderror
         <br><br>
 
