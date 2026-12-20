@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 
 class ContrasenaController extends Controller
 {
-    // GET: muestra el formulario
     public function edit()
     {
         $usuario = $this->usuarioActual();
@@ -18,7 +17,6 @@ class ContrasenaController extends Controller
         return view('cambiarContrasena', ['usuario' => $usuario]);
     }
 
-    // POST: comprueba y guarda la nueva contraseña
     public function update(Request $request)
     {
         $usuario = $this->usuarioActual();
