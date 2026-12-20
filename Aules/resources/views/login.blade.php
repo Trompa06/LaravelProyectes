@@ -8,11 +8,11 @@
 <body>
     <h1>Iniciar sesion en Aules</h1>
 
-    @id (session('error'))
+    @if (session('error'))
         <p>{{ session('error') }}</p>
     @endif
 
-    <form action="{{ session('error') }}" method="post">
+    <form action="{{ route('login.store') }}" method="post">
         @csrf
 
         <label for="email">Email:</label>

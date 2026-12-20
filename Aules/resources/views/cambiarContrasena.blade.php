@@ -18,7 +18,7 @@
 
         <label for="password_actual">Contraseña actual:</label>
         <input type="password" name="password_actual" id="password_actual">
-        @error('password')
+        @error('password_actual')
             <p>{{ $message }}</p>
         @enderror
         <br><br>
@@ -37,12 +37,12 @@
         @enderror
         <br><br>
 
-        <button type="submit">Actualizar y entrar</button>
+        <button type="submit">Actualizar y entrar</button>        
+    </form>
 
-        <form action="{{ route('logout') }}" method="post">
+    <form action="{{ route('logout') }}" method="post">
             @csrf
             <button type="submit">Cerrar sesión</button>
         </form>
-    </form>
 </body>
 </html>

@@ -33,7 +33,7 @@ class LoginController extends Controller
         session()->put('usuario_id', $usuario->id);
         $this->registrarAcceso($usuario);
 
-        if ($request) {
+        if ($request->input('recordar')) {
             Cookie::queue('recordar', $usuario->id, 60 * 24 * 30);
         }
 

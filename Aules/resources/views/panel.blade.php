@@ -28,6 +28,7 @@
         <p><strong>{{ session('error') }}</strong></p>
     @endif
 
+    {{-- Alumno --}} 
     @if ($usuario->rol === 'alumno')
         <table border="1">
             <tr>
@@ -40,6 +41,7 @@
             @forelse ($cursos as $curso)
                 <tr>
                     <td>{{ $curso->codigo }}</td>
+                    <td>{{ $curso->nombre }}</td>
                     <td>{{ $curso->profesor->name }}</td>
                     <td>{{ $curso->horas }} h</td>
                     <td>
@@ -65,7 +67,7 @@
             </form>
         @endif
         
-        {{ /* Profesor */ }}        
+        {{-- Profesor --}}        
     @else
         <h2>Mis cursos</h2>
         <table border="1">
@@ -89,7 +91,7 @@
             @endforelse
         </table>
 
-        {{ /* Matriculas */ }}
+        {{-- Matriculas --}}
         @foreach ($cursos as $curso)
             <h3>{{ $curso->codigo }} · Alumnos matriculados</h3>
 
@@ -127,7 +129,7 @@
             @endif
         @endforeach
 
-        {{ /* Crear asignatura */ }}
+        {{-- Crear asignatura --}}
         <h3>Nueva asignatura</h3>
 
         <form action="{{ route('docente.cursos.store') }}" method="post">
