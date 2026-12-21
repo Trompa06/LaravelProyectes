@@ -32,7 +32,7 @@
     @if ($usuario->rol === 'alumno')
         <table border="1">
             <tr>
-                <th>Código</th>
+                <th>Codigo</th>
                 <th>Asignatura</th>
                 <th>Docente Titular</th>
                 <th>Horas</th>
@@ -86,14 +86,14 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4">Todavía no impartes ningún curso.</td>
+                    <td colspan="4">Todavia no impartes ningún curso.</td>
                 </tr>
             @endforelse
         </table>
 
         {{-- Matriculas --}}
         @foreach ($cursos as $curso)
-            <h3>{{ $curso->codigo }} · Alumnos matriculados</h3>
+            <h3>{{ $curso->codigo }} Alumnos matriculados</h3>
 
             <table border="1">
                 @forelse ($curso->alumnos as $alumno)
@@ -135,13 +135,13 @@
         <form action="{{ route('docente.cursos.store') }}" method="post">
             @csrf
 
-            <label for="codigo">Código:</label><br>
+            <label for="codigo">Codigo:</label><br>
             <input type="text" name="codigo" id="codigo" value="{{ old('codigo') }}">
             @error('codigo')
                 <p>{{ $message }}</p>
             @enderror<br><br>            
 
-            <label for="nombre">Nombre:</label><br>
+            <label for="nombre">Nombre de la asignatura:</label><br>
             <input type="text" name="nombre" id="nombre" value="{{ old('nombre') }}">
             @error('nombre')
                 <p>{{ $message }}</p>
