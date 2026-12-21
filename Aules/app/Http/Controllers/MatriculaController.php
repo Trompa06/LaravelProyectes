@@ -25,7 +25,7 @@ class MatriculaController extends Controller
         if (!$alumno || $alumno->rol !== 'alumno') {
             $error = 'Solo se pueden matricular alumnos';
         } else if (Matricula::where('user_id', $alumno->id)->where('curso_id', $curso->id)->first()) {
-            $error = "{$alumno->name} ya esta matriculado en {$curso->curso}";
+            $error = "{$alumno->name} ya esta matriculado en {$curso->codigo}";
         } else {
             Matricula::create(['user_id' => $alumno->id, 'curso_id' => $curso->id]);
 
@@ -37,6 +37,10 @@ class MatriculaController extends Controller
 
     public function destroy(Curso $curso, User $alumno) {
         $usuario = $this->usuarioActual();
+
+        if (!$usuario) {
+            return redirect()->route('login');
+        }
 
         if ($usuario->rol !== 'profesor' || $curso->profesor_id != $usuario->id) {
             return response('Este curso no es tuyo', 403);
