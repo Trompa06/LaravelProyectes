@@ -84,4 +84,21 @@ class PanelController extends Controller
 
         return redirect()->route('panel')->with('exito', "Has ocultado {$curso->codigo}");
     }
+
+    public function restaurar() {
+        $usuario = $this->usuarioActual();
+
+        if (!$usuario) {
+            return redirect()->route('login');
+        }
+
+        $ocultas = Matricula::where('user_id', $usuario->id)->where('oculto', true)->get();
+
+        foreach ($ocultas as $matricula) {
+            $matricula->oculto = false;
+            $matricula->save();
+        }
+
+        return redirect()->route('panel')->with('exito', 'Curso restaurados');
+    }
 }
