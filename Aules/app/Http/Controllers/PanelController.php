@@ -65,4 +65,23 @@ class PanelController extends Controller
             'ocultos' => $ocultos,
         ]);
     }
+
+    public function ocultar(Curso $curso) {
+        $usuario = $this->usuarioActual();
+
+        if (!$usuario) {
+            return redirect()->route('login');
+        }
+
+        $matricula = Matricula::where('user_id', $usuario->id)->where('curso_id', $curso->id)->first();
+
+        if (!$matricula) {
+            return response('No estas matriculado en este curso', 403);
+        }
+
+        $matricula->oculto = true;
+        $matricula->save();
+
+        return redirect()->route('panel')->with('exito', "Has ocultado {$curso->codigo}");
+    }
 }
