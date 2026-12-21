@@ -34,4 +34,20 @@ class MatriculaController extends Controller
 
         return redirect()->route('panel')->with('error', $error);
     }
+
+    public function destroy(Curso $curso, User $alumno) {
+        $usuario = $this->usuarioActual();
+
+        if ($usuario->rol !== 'profesor' || $curso->profesor_id != $usuario->id) {
+            return response('Este curso no es tuyo', 403);
+        }
+
+        $matricula = Matricula::where('user_id', $alumno->id)->where('curso_id', $curso->id)->first();
+
+        if ($matricula) {
+            $matricula->delete();
+        }
+
+        return redirect()->route('panel')->with('exito', "{$alumno->name} desmatriculado de {$curso->codigo}");
+    }
 }
