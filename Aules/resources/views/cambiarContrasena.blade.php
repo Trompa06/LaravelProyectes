@@ -18,6 +18,7 @@
 
         <label for="password_actual">Contraseña actual:</label>
         <input type="password" name="password_actual" id="password_actual">
+
         @error('password_actual')
             <p>{{ $message }}</p>
         @enderror
@@ -25,6 +26,7 @@
 
         <label for="password">Nueva contraseña (minimo 8 caracteres):</label><br>
         <input type="password" name="password" id="password">
+
         @error('password')
             <p>{{ $message }}</p>
         @enderror
@@ -32,6 +34,7 @@
 
         <label for="password_confirmation">Repite la nueva contraseña:</label><br>
         <input type="password" name="password_confirmation" id="password_confirmation">
+
         @error('password_confirmation')
             <p>{{ $message }}</p>
         @enderror
@@ -41,8 +44,8 @@
     </form>
 
     <form action="{{ route('logout') }}" method="post">
-            @csrf
-            <button type="submit">Cerrar sesión</button>
-        </form>
+        @csrf
+        <button type="submit">Cerrar sesión</button>
+    </form>
 </body>
 </html>

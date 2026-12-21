@@ -86,7 +86,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4">Todavia no impartes ningún curso.</td>
+                    <td colspan="4">Todavia no impartes ningun curso.</td>
                 </tr>
             @endforelse
         </table>
