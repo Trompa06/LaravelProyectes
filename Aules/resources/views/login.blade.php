@@ -35,5 +35,9 @@
 
         <button type="submit">INICIAR SESIO</button>
     </form>
+
+    <p>Alumno: m.vidal@ies.es / alumno123</p>
+    <p>Profesor: b.llopis@ies.es / profe123</p>
+    <p>Cambio de contraseña obligatorio: l.perez@ies.es / alumno123</p>
 </body>
 </html>
