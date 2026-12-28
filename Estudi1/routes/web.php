@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::get('/', function () {
     return view('welcome');
@@ -34,8 +35,8 @@ Route::patch('/articulos/{id}', function ($id) {
 });
 
 //5
-Route::delete('/articulos/{id}', function(){
-    return "Artículo con ID {id} eliminado.";
+Route::delete('/articulos/{id}', function($id){
+    return "Artículo con ID $id eliminado.";
 });
 
 //6
@@ -54,7 +55,7 @@ Route::get('/usuarios/{id}', function($id){
 })->where('id', '[0-9]+');
 
 //9
-Route::get('/usuarios/{id}/{slug}', function($id){
+Route::get('/usuarios/{id}/{slug}', function($id, $slug){
     return 'hola';
 })->where('id', '[0-9]+')->where('slug', '[a-z0-9-]+');
 
@@ -89,5 +90,47 @@ Route::get('/api/handshake', function(){
 //14
 Route::get('/perfil/privado', function() {
     return response("Acceso denegado: credenciales insuficientes", 403)
-    ->header('X-Reason:', 'Invalid-Token');
+    ->header('X-Reason', 'Invalid-Token');
 });
+
+//15 repetitivo
+
+//16 aun no hecho eloquente
+
+//17
+Route::get('/exportar/usuarios.csv', function() {
+    $contenido = "id, nombre\n1, Ana\n2, Luis\n";
+
+    return response($contenido)
+    ->header('Content-Type', 'text/csv')
+    ->header('Content-Disposition', 'attachment; filename="usuarios.csv"');
+});
+
+//18
+Route::get('/admin/dashboard', function () {
+    return respose()
+        ->view('errors.forbidden', ['user' => 'Alice'], 403)
+        ->header('X-Security-Log', 'Intento-Fallido');
+});
+
+//19
+Route::get('/inicio', function() {
+    return redirect('/dashboard', 301);
+});
+
+//20
+Route::get('/api/articulos/{id}', function($id) {
+    if ((int) $id > 100) {
+        return respose(json_encode(['error' => 'Articulo no encontrado']), 404)
+            ->header('Content-Type', 'application/json');
+    }
+
+    return response(json_encode([
+        'id' => (int) $id,
+        'titulo' => 'Artículo de ejemplo',
+    ]), 200)
+        ->withHeaders([
+            'Content-Type' => 'application/json',
+            'X-Fuente' => 'demo',
+        ]);
+})->where('id', '[0-9]+');
