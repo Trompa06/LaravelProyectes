@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\UsuarioController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -145,3 +146,6 @@ Route::get('/contacto', [PaginaController::class, 'mostrarContacto']);
 
 //4 blade
 Route::resource('posts', PostController::class);
+
+//5 blade
+Route::get('/usuarios/{id}', [UsuarioController::class, 'show']);
