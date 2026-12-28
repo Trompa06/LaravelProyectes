@@ -144,4 +144,4 @@ Route::get('/api/articulos/{id}', function($id) {
 Route::get('/contacto', [PaginaController::class, 'mostrarContacto']);
 
 //4 blade
-Route::resource('post', PostController::class);
+Route::resource('posts', PostController::class);
