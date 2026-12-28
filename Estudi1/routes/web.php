@@ -37,3 +37,25 @@ Route::patch('/articulos/{id}', function ($id) {
 Route::delete('/articulos/{id}', function(){
     return "Artículo con ID {id} eliminado.";
 });
+
+//6
+Route::get('/articulos/{categoria}/{slug}', function($categoria, $slug) {
+    return "Categoria $categoria y slug $slug";
+});
+
+//7
+Route::get('/saludar/{nombre?}', function($nombre = 'Invitado') {
+    return "Hola a $nombre" ;
+});
+
+//8
+Route::get('/usuarios/{id}', function($id){
+    return "Perfil $id";
+})->where('id', '[0-9]+');
+
+//9
+Route::get('usuarios/{id}/{slug}', function($id){
+    return 'hola';
+})->where('id', '[0-9]+')->where('slug', '[a-z0-9-]+');
+
+//10
