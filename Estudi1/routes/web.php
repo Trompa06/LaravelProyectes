@@ -77,4 +77,17 @@ Route::post('/api/eco', function (Request $request) {
     $nombre = $request->input('nombre');
 
     return "Recibido: $nombre";
-})
+});
+
+//13
+Route::get('/api/handshake', function(){
+    return response("Conexión establecida", 200)
+    ->header('Content-Type', 'text/plain')
+    ->header('X-App-Version', '1.0.5');
+});
+
+//14
+Route::get('/perfil/privado', function() {
+    return response("Acceso denegado: credenciales insuficientes", 403)
+    ->header('X-Reason:', 'Invalid-Token');
+});
