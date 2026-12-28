@@ -2,11 +2,14 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use App\Http\Controllers\PaginaController;
+use App\Http\Controllers\PostController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+/*
 //1
 Route::get('/', function(){
     return 'Bienvenido a la pagina de inicio';
@@ -16,6 +19,7 @@ Route::get('/', function(){
 Route::get('/acerca-de', function(){
     return 'Esta es la página de información sobre nosotros';
     });
+
 Route::get('/contacto', function(){
     return 'Escríbenos a info@ejemplo.com';
     });
@@ -134,3 +138,10 @@ Route::get('/api/articulos/{id}', function($id) {
             'X-Fuente' => 'demo',
         ]);
 })->where('id', '[0-9]+');
+*/
+
+//3 blade
+Route::get('/contacto', [PaginaController::class, 'mostrarContacto']);
+
+//4 blade
+Route::resource('post', PostController::class);
