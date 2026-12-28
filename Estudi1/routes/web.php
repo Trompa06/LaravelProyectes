@@ -54,8 +54,27 @@ Route::get('/usuarios/{id}', function($id){
 })->where('id', '[0-9]+');
 
 //9
-Route::get('usuarios/{id}/{slug}', function($id){
+Route::get('/usuarios/{id}/{slug}', function($id){
     return 'hola';
 })->where('id', '[0-9]+')->where('slug', '[a-z0-9-]+');
 
 //10
+Route::match(['get', 'post'], '/contacto', function(Request $request) {
+    if ($request->isMethod('post')) {
+        return 'Formulario procesado con éxito.';
+    }
+
+    return 'Aquí se mostraría el formulario de contacto.';
+});
+
+//11
+Route::any('/proxy', function (Request $request) {
+    return 'Método recibido: ' . $request->method();
+});
+
+//12
+Route::post('/api/eco', function (Request $request) {
+    $nombre = $request->input('nombre');
+
+    return "Recibido: $nombre";
+})
