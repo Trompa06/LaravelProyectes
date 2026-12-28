@@ -108,7 +108,7 @@ Route::get('/exportar/usuarios.csv', function() {
 
 //18
 Route::get('/admin/dashboard', function () {
-    return respose()
+    return response()
         ->view('errors.forbidden', ['user' => 'Alice'], 403)
         ->header('X-Security-Log', 'Intento-Fallido');
 });
@@ -121,7 +121,7 @@ Route::get('/inicio', function() {
 //20
 Route::get('/api/articulos/{id}', function($id) {
     if ((int) $id > 100) {
-        return respose(json_encode(['error' => 'Articulo no encontrado']), 404)
+        return response(json_encode(['error' => 'Articulo no encontrado']), 404)
             ->header('Content-Type', 'application/json');
     }
 
