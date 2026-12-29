@@ -161,6 +161,4 @@ Route::get('/usuarios', function () {
 Route::get('/probar-flash/{id}', [UsuarioController::class, 'destroy']);
 
 //10 blade
-Route::get('/comentario', function() {
-    return view('comentario');
-})->name('pagina.comentario');;
+Route::get('/comentario', [PaginaController::class, 'comentario']);
