@@ -13,6 +13,7 @@ class UsuarioController extends Controller
             'email' => 'example@email.com'
         ];
 
-        return view('perfil', ['user' => $usuario]);
+        //return view('perfil', ['user' => $usuario]);
+        return view('admin.usuarios.perfil', compact('usuario'));
     }
 }
