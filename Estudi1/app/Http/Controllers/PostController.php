@@ -12,7 +12,10 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+        $mensajeDeExito = 'Post guardado correctamente';
+        $post = [];
+
+        return view('posts.index', compact('mensajeDeExito', 'posts'));
     }
 
     /**

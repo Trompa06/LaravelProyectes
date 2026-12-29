@@ -6,10 +6,20 @@
     <title>Document</title>
 </head>
 <body>
+    {{/*}}
     @if (session('exito'))
         <div>
             {{ session('exito') }}
         </div>
     @endif
+    {{*/}}
+
+    @isset ($mensajeDeExito)
+        <div>{{ $mensajeDeExito }}</div>
+    @endisset
+
+    @empty($posts)
+        <p>No hay artículos para mostrar.</p>
+    @endempty
 </body>
 </html>
