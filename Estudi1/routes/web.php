@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ProductoController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
@@ -165,3 +166,6 @@ Route::get('/comentario', [PaginaController::class, 'comentario']);
 
 //12 blade
 Route::get('/estado', [UsuarioController::class, 'estado']);
+
+//19 blade
+Route::get('/productos', [ProductoController::class, 'index']);
