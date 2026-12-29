@@ -21,7 +21,7 @@ class PostController extends Controller
             ['titulo' => 'Rutas y controladores'],
         ];
 
-        return view('posts.index', compact('mensajeDeExito', 'posts', 'articulos'));
+        return view('index', compact('mensajeDeExito', 'posts', 'articulos'));
     }
 
     /**
