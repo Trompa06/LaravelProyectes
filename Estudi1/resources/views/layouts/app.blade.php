@@ -10,5 +10,9 @@
     <main>
         @yield('content')
     </main>
+
+    <link rel="stylesheet" href="{{ asset('css/syle.css') }}">
+
+    <script src="{{ asset('js/main.js') }}"></script>
 </body>
 </html>
