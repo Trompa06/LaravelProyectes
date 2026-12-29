@@ -18,7 +18,7 @@ class UsuarioController extends Controller
     }
 
     public function destroy($id) {
-        redirect()->route('usuarios.index')
+        return redirect()->route('usuarios.index')
             ->with('exito', 'El usuario ha sido eliminado correctamente');
     }
 }

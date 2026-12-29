@@ -152,3 +152,15 @@ Route::get('/usuarios/{id}', [UsuarioController::class, 'show']);
 
 //8 blade
 Route::get('/pots/{id}', [PostController::class, 'show'])->name('posts.show');
+
+//9 blade
+Route::get('/usuarios', function () {
+    return view('index');
+})->name('usuarios.index');
+
+Route::get('/probar-flash/{id}', [UsuarioController::class, 'destroy']);
+
+//10 blade
+Route::get('/comentario', function() {
+    return view('comentario');
+})->name('pagina.comentario');;
