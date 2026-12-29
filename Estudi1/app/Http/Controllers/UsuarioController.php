@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 
 class UsuarioController extends Controller
@@ -15,6 +16,12 @@ class UsuarioController extends Controller
 
         //return view('perfil', ['user' => $usuario]);
         return view('admin.usuarios.perfil', compact('usuario'));
+    }
+
+    public function estado() {
+        $usuario = new Usuario();
+
+        return view('estado', compact('usuario'));
     }
 
     public function destroy($id) {

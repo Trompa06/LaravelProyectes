@@ -162,3 +162,6 @@ Route::get('/probar-flash/{id}', [UsuarioController::class, 'destroy']);
 
 //10 blade
 Route::get('/comentario', [PaginaController::class, 'comentario']);
+
+//12 blade
+Route::get('/estado', [UsuarioController::class, 'estado']);
