@@ -16,4 +16,9 @@ class UsuarioController extends Controller
         //return view('perfil', ['user' => $usuario]);
         return view('admin.usuarios.perfil', compact('usuario'));
     }
+
+    public function destroy($id) {
+        redirect()->route('usuarios.index')
+            ->with('exito', 'El usuario ha sido eliminado correctamente');
+    }
 }

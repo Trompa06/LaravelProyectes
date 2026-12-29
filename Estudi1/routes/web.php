@@ -149,3 +149,6 @@ Route::resource('posts', PostController::class);
 
 //5 blade
 Route::get('/usuarios/{id}', [UsuarioController::class, 'show']);
+
+//8 blade
+Route::get('/pots/{id}', [PostController::class, 'show'])->name('posts.show');
