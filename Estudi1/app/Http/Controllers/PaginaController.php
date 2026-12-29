@@ -12,5 +12,7 @@ class PaginaController extends Controller
 
     public function comentario() {
         $comentario = "<script>alert('xss')</script>";
+
+        return $comentario;
     }
 }
