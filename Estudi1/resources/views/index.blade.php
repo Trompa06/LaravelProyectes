@@ -14,6 +14,8 @@
     @endif
     {{*/}}
 
+
+    {{ /* }}
     @isset ($mensajeDeExito)
         <div>{{ $mensajeDeExito }}</div>
     @endisset
@@ -21,5 +23,15 @@
     @empty($posts)
         <p>No hay artículos para mostrar.</p>
     @endempty
+
+    {{*/}}
+
+    <ul>
+        @forelse ($articulos as $articulo)
+            <li>{{ $articulo->titulo }}</li>
+        @empty
+            <li>No se encontraron articulos.</li>
+        @endforelse
+    </ul>
 </body>
 </html>

@@ -13,9 +13,15 @@ class PostController extends Controller
     public function index()
     {
         $mensajeDeExito = 'Post guardado correctamente';
-        $post = [];
+        $posts = [];
 
-        return view('posts.index', compact('mensajeDeExito', 'posts'));
+        $articulos = [
+            ['titulo' => 'Aprender Laravel'],
+            ['titulo' => 'Plantillas con Blade'],
+            ['titulo' => 'Rutas y controladores'],
+        ];
+
+        return view('posts.index', compact('mensajeDeExito', 'posts', 'articulos'));
     }
 
     /**
