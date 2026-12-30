@@ -3,7 +3,7 @@
 @section('titulo', 'Editar artículo')
 
 @section('content')
-    <form action="{{ route('articulos.update') }}" method="post">
+    <form action="{{ route('articulos.update', $articulo->id) }}" method="post">
         @csrf
         @method('PUT')
 
@@ -16,7 +16,7 @@
         <br><br>
     
         <label for="contenido">Contenido:</label><br>
-        <textarea name="contenino" id="contenido">{{ old('contenido', $articulo->contenido) }}</textarea><br>
+        <textarea name="contenido" id="contenido">{{ old('contenido', $articulo->contenido) }}</textarea><br>
 
         @error('contenido')
             <p>{{ $message }}</p>

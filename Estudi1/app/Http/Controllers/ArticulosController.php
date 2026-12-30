@@ -37,7 +37,7 @@ class ArticulosController extends Controller
 
         $articulo->update($datosValidados);
 
-        return redirect()->rotue('articulos.index')
+        return redirect()->route('articulos.index')
             ->with('success', '¡Artículo actualizado con éxito!');
     }
 }
