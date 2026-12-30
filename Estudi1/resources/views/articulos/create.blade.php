@@ -5,6 +5,7 @@
 @section('content')
     <form action="{{ route('articulos.store') }}" method="post">
         @csrf
+        
         <label for="titulo">Titulo</label><br>
         <input type="text" name="titulo" id="titulo" value="{{ old('titulo') }}"><br>
 
