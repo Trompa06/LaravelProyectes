@@ -11,12 +11,12 @@ class ArticulosController extends Controller
     }
 
     public function store(Request $request) {
-        $datosValidos = $request->validete([
+        $datosValidos = $request->validate([
             'titulo' => 'required|string|max:255',
             'contenido' => 'required|string',
         ]);
 
         return redirect()->route('articulos.index')
-            ->with('succes', '¡Artículo creado con éxito!');
+            ->with('success', '¡Artículo creado con éxito!');
     }
 }
