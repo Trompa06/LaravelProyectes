@@ -198,3 +198,7 @@ Route::get('articulos/buscar', function (Request $request) {
 
     return view('articulos.buscar', compact('articulos', 'q'));
 })->name('articulos.buscar');
+
+//18 formularios
+Route::delete('articulos/{articulo}', [ArticulosController::class, 'destroy'])
+    ->name('articulos.destroy');
