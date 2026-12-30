@@ -28,4 +28,14 @@ class UsuarioController extends Controller
         return redirect()->route('usuarios.index')
             ->with('exito', 'El usuario ha sido eliminado correctamente');
     }
+
+    public function store(Request $request) {
+        $datosValidados = ([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        return 'datos validados';
+    }
 }
