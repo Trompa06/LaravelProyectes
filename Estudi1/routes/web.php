@@ -173,7 +173,7 @@ Route::get('/productos', [ProductoController::class, 'index']);
 */
 
 //1 Formulario
-Route::get('/articulos/crear',  [ArticuloController::class, 'create'])
+Route::get('/articulos/crear',  [ArticulosController::class, 'create'])
     ->name('articulos.create');
 
 Route::post('/articulos', [ArticulosController::class, 'store'])
