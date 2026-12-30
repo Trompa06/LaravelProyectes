@@ -189,3 +189,12 @@ Route::get('/articulos/{articulo}/editar', [ArticulosController::class, 'edit'])
 
 Route::put('/articulos/{articulo}', [ArticulosController::class, 'update'])
     ->name('articulos.update');
+
+//16 Formularios
+Route::get('articulos/buscar', function (Request $request) {
+    $q = $request->query('q');
+
+    $articulos = \App\Models\Articulo::where('titulo', 'like', "%{$q}%")->get();
+
+    return view('articulos.buscar', compact('articulos', 'q'));
+})->name('articulos.buscar');
