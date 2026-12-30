@@ -182,3 +182,10 @@ Route::post('/articulos', [ArticulosController::class, 'store'])
 //6 Formulario
 Route::get('/articulos', [ArticulosController::class, 'index'])
     ->name('articulos.index');
+
+//7 Formulario
+Route::get('/articulos/{articulo}/editar', [ArticulosController::class, 'edit'])
+    ->name('articulos.edit');
+
+Route::put('/articulos/{articulo}', [ArticulosController::class, 'update'])
+    ->name('articulos.update');
