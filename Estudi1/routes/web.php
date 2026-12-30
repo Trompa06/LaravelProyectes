@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\ArticulosController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -141,7 +142,7 @@ Route::get('/api/articulos/{id}', function($id) {
         ]);
 })->where('id', '[0-9]+');
 */
-
+/*
 //3 blade
 Route::get('/contacto', [PaginaController::class, 'mostrarContacto']);
 
@@ -169,3 +170,11 @@ Route::get('/estado', [UsuarioController::class, 'estado']);
 
 //19 blade
 Route::get('/productos', [ProductoController::class, 'index']);
+*/
+
+//1 Formulario
+Route::get('/articulos/crear',  [ArticuloController::class, 'create'])
+    ->name('articulos.create');
+
+Route::post('/articulos', [ArticulosController::class, 'store'])
+    ->name('articulos.store');
