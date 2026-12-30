@@ -3,7 +3,7 @@
 @section('titulo', 'index')
 
 @section('content')
-@if (session('success'))
-    <p>{{ session('success') }}</p>
-@endif
+    @if (session('success'))
+        <p>{{ session('success') }}</p>
+    @endif
 @endsection

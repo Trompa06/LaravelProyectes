@@ -178,3 +178,7 @@ Route::get('/articulos/crear',  [ArticulosController::class, 'create'])
 
 Route::post('/articulos', [ArticulosController::class, 'store'])
     ->name('articulos.store');
+
+//6 Formulario
+Route::get('/articulos', [ArticulosController::class, 'index'])
+    ->name('articulos.index');

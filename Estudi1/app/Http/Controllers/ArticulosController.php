@@ -19,4 +19,8 @@ class ArticulosController extends Controller
         return redirect()->route('articulos.index')
             ->with('success', '¡Artículo creado con éxito!');
     }
+
+    public function index() {
+        return view('articulos.index');
+    }
 }
