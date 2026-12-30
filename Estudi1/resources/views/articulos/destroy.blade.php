@@ -3,7 +3,7 @@
 @section('titulo', 'destroy')
 
 @section('content')
-    <form action="{{ route('articulos.destroy') }}" method="post">
+    <form action="{{ route('articulos.destroy', $articulo->id) }}" method="post">
         @csrf
         @method('DELETE')
 
