@@ -28,4 +28,16 @@ class ArticulosController extends Controller
     public function edit(Articulo $articulo) {
         return view('articulos.edit', ['articulo' => $articulo]);
     }
+
+    public function update(Request $request, Articulo $articulo) {
+        $datosValidados = $request->validate([
+            'titulo' => 'required|string|max:255',
+            'contenido' => 'required|string',
+        ]);
+
+        $articulo->update($datosValidados);
+
+        return redirect()->rotue('articulos.index')
+            ->with('success', '¡Artículo actualizado con éxito!');
+    }
 }
