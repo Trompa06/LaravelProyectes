@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Produc extends Model
+class Products extends Model
 {
     //
 }
