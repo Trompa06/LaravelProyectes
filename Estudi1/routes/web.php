@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\NotaController;
 use App\Http\Controllers\ProductoController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
@@ -202,3 +203,7 @@ Route::get('articulos/buscar', function (Request $request) {
 //18 formularios
 Route::delete('articulos/{articulo}', [ArticulosController::class, 'destroy'])
     ->name('articulos.destroy');
+
+//20 formularios
+Route::resource('notas', NotaController::class)
+    ->only(['index', 'create', 'store', 'edit', 'update']);
